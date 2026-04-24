@@ -1,0 +1,45 @@
+{
+  "name": "FinancialGoal",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "target_amount": {
+      "type": "number"
+    },
+    "current_amount": {
+      "type": "number",
+      "default": 0
+    },
+    "month": {
+      "type": "string",
+      "description": "Target month YYYY-MM"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "economia",
+        "investimento",
+        "emergencia",
+        "viagem",
+        "educacao",
+        "outros"
+      ],
+      "default": "economia"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "completed",
+        "failed"
+      ],
+      "default": "active"
+    }
+  },
+  "required": [
+    "title",
+    "target_amount"
+  ]
+}

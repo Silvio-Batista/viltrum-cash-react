@@ -1,0 +1,49 @@
+{
+  "name": "Boleto",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Boleto title/description"
+    },
+    "amount": {
+      "type": "number"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "paid",
+        "overdue",
+        "cancelled"
+      ],
+      "default": "pending"
+    },
+    "barcode": {
+      "type": "string"
+    },
+    "recipient_name": {
+      "type": "string"
+    },
+    "late_fee": {
+      "type": "number",
+      "default": 0
+    },
+    "interest": {
+      "type": "number",
+      "default": 0
+    },
+    "client_email": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "amount",
+    "due_date"
+  ]
+}

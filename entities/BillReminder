@@ -1,0 +1,68 @@
+{
+  "name": "BillReminder",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Bill name"
+    },
+    "amount": {
+      "type": "number"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "moradia",
+        "energia",
+        "agua",
+        "internet",
+        "telefone",
+        "seguro",
+        "emprestimo",
+        "cartao",
+        "assinatura",
+        "outros"
+      ],
+      "default": "outros"
+    },
+    "is_recurring": {
+      "type": "boolean",
+      "default": false
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "paid",
+        "overdue"
+      ],
+      "default": "pending"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "default": "medium"
+    },
+    "notify_whatsapp": {
+      "type": "boolean",
+      "default": false
+    },
+    "notify_email": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "title",
+    "amount",
+    "due_date"
+  ]
+}

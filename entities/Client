@@ -1,0 +1,53 @@
+{
+  "name": "Client",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "document": {
+      "type": "string",
+      "description": "CPF or CNPJ"
+    },
+    "monthly_due_day": {
+      "type": "number",
+      "description": "Dia do m\u00eas para vencimento da mensalidade (1-31)"
+    },
+    "monthly_amount": {
+      "type": "number",
+      "description": "Valor da mensalidade"
+    },
+    "last_payment_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data do \u00faltimo pagamento realizado"
+    },
+    "total_debt": {
+      "type": "number",
+      "default": 0
+    },
+    "total_paid": {
+      "type": "number",
+      "default": 0
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive",
+        "defaulting"
+      ],
+      "default": "active"
+    }
+  },
+  "required": [
+    "name",
+    "email"
+  ]
+}

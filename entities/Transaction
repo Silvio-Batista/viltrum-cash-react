@@ -1,0 +1,69 @@
+{
+  "name": "Transaction",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": [
+        "pix_sent",
+        "pix_received",
+        "boleto_paid",
+        "boleto_received",
+        "card_purchase",
+        "transfer_in",
+        "transfer_out"
+      ],
+      "description": "Type of transaction"
+    },
+    "amount": {
+      "type": "number",
+      "description": "Transaction amount"
+    },
+    "description": {
+      "type": "string",
+      "description": "Transaction description"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "alimentacao",
+        "transporte",
+        "moradia",
+        "saude",
+        "educacao",
+        "lazer",
+        "compras",
+        "servicos",
+        "salario",
+        "investimento",
+        "outros"
+      ],
+      "description": "Expense category"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "completed",
+        "pending",
+        "failed",
+        "cancelled"
+      ],
+      "default": "completed"
+    },
+    "recipient_name": {
+      "type": "string"
+    },
+    "recipient_key": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "type",
+    "amount",
+    "description"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "name": "EducationProgress",
+  "type": "object",
+  "properties": {
+    "lesson_id": {
+      "type": "string"
+    },
+    "lesson_title": {
+      "type": "string"
+    },
+    "track": {
+      "type": "string",
+      "enum": [
+        "basico",
+        "intermediario",
+        "avancado"
+      ],
+      "default": "basico"
+    },
+    "completed": {
+      "type": "boolean",
+      "default": false
+    },
+    "score": {
+      "type": "number",
+      "default": 0
+    },
+    "points_earned": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "lesson_id",
+    "lesson_title"
+  ]
+}
